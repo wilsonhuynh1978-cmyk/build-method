@@ -1,0 +1,8 @@
+{
+  "name": "build-method",
+  "version": "1.0.0",
+  "description": "A disciplined way to build with Claude Code agents, plus cost-guard hooks and their tests",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test hooks/tests/*.test.js" }
+}
