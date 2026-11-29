@@ -68,7 +68,7 @@ test('fork with no model is silent', () => {
 });
 
 test('model "sonnet" with a broken alias override warns', () => {
-  const r = runHook(HOOK, agent({ model: 'sonnet' }), { env: { ANTHROPIC_DEFAULT_SONNET_MODEL: 'deepseek-x' } });
+  const r = runHook(HOOK, agent({ model: 'sonnet' }), { env: { ANTHROPIC_DEFAULT_SONNET_MODEL: 'other-model-x' } });
   assert.match(warning(r), /will fail/);
 });
 

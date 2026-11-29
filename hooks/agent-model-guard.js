@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // PreToolUse hook for the Agent tool. Warn-only: it never blocks a call.
 //
-// Rule it backs (global CLAUDE.md, "Build pattern"): every Agent call sets `model`, or uses an
+// Rule it backs (the kit build pattern): every Agent call sets `model`, or uses an
 // agent type whose definition sets it. An Agent call that does neither inherits the chat's model,
-// which is how one task used half the weekly Max limit on 2026-11-04.
+// which can quietly use half of a weekly usage allowance.
 //
 // Warns when:
 //   - no `model` is passed and the agent type's definition names none
@@ -74,7 +74,7 @@ function check(input) {
   const notes = [];
 
   if (effort === 'xhigh' || effort === 'max') {
-    notes.push('This Agent call asks for effort "' + effort + '". The Max guardrails say never xhigh or max; use high at most.');
+    notes.push('This Agent call asks for effort "' + effort + '". The usage rule in the kit README says never xhigh or max; use high at most.');
   }
 
   // A fork always runs on the chat's own model; a model override is ignored.
@@ -90,7 +90,7 @@ function check(input) {
       if (!defModel) {
         const label = type ? 'agent type "' + type + '"' : 'the default agent type';
         notes.push('This Agent call sets no model and ' + label + ' names none, so it runs on the chat\'s model.'
-          + ' Set model, or use sonnet-builder, opus-planner or opus-reviewer (global CLAUDE.md, Build pattern).');
+          + ' Set model, or use sonnet-builder, opus-planner or opus-reviewer (see the kit README, Limits and safety).');
       }
     }
   }

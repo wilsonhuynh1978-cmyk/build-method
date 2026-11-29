@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // PreToolUse hook for the Workflow tool (approved by the owner).
 // Blocks a workflow if any agent() call doesn't set both `model` and `effort`, or sets effort to
-// 'xhigh' or 'max'. Unset fields inherit the chat's Opus + xhigh. That inheritance is how the
-// 11-04/05 runs used 53% of the weekly Max limit.
+// 'xhigh' or 'max'. Unset fields inherit the chat's Opus + xhigh. That inheritance can quietly use half
+// of a weekly usage allowance.
 // On a resume (resumeFromRunId) missing fields only warn, since changing opts throws away the cache.
 // Fails open: an internal error allows the call and prints a warning on stderr.
 'use strict';
@@ -278,7 +278,7 @@ function check(src) {
 function reason(from, calls, problems) {
   const shown = problems.slice(0, 15);
   return [
-    `Workflow blocked by the cost guard (${from}): ${problems.length} of ${calls} agent() calls break the Max usage rule.`,
+    `Workflow blocked by the cost guard (${from}): ${problems.length} of ${calls} agent() calls break the usage rule (see the kit README, Limits and safety).`,
     ...shown.map((p) => '- ' + p.text),
     problems.length > shown.length ? `- ...and ${problems.length - shown.length} more` : null,
     'Every agent() must set model AND effort, and effort is never xhigh or max:',
@@ -286,7 +286,7 @@ function reason(from, calls, problems) {
     "- builders and repairers, guard/security code included: { model: 'claude-sonnet-5-5', effort: 'medium' }",
     "- the safety lens, the critic, reviewers: { model: 'claude-opus-5-5', effort: 'high' }",
     "A shared preset works: const SONNET = { model: 'claude-sonnet-5-5', effort: 'medium' }; agent(p, { ...SONNET, label }).",
-    'Rule: ~/.claude/CLAUDE.md "Max Usage Guardrails". Guard: ~/.claude/hooks/workflow-cost-guard.js.',
+    'Rule: the usage rule in the kit README (Limits and safety). Guard: ~/.claude/hooks/workflow-cost-guard.js.',
   ].filter(Boolean).join('\n');
 }
 
