@@ -291,6 +291,56 @@ That saves you teaching the chatbot the same method from scratch. Keep the runti
 put the detailed procedures in separate skill files, and make every skill state its required
 inputs, its stop conditions and its expected output.
 
+## 18. Give a multi-session build a home: a Project with standing rules
+
+Think of a building site with the rules pinned to the wall of the site office. Every new shift
+reads the same wall before picking up a tool. Nobody has to remember to tell them.
+
+Lessons 5 and 6 say to lock decisions and to leave a tired chat. Both depend on me remembering, in
+the middle of a build, when I'm the one most likely to forget. So for a build that runs over
+several sessions, I put the rules where every chat starts. Many chatbots call this a **Project**:
+one place that holds a set of instructions and files, and every chat inside it reads them first.
+
+I put these rules in the Project instructions, not in a chat that will scroll away:
+
+- Read the project page first, and tell me the current stage and the next step.
+- Don't redesign a locked decision. If a request seems to conflict with one, stop and ask.
+- At the end of each milestone, give me a status: done, tested, not yet verified, next.
+- If a milestone or this chat has gone on too long, say so, and write the status and the handoff
+  prompt for a fresh chat. Don't wait to be asked.
+
+The last rule is the important one. I don't always notice when a chat has slid into the dumb zone.
+Now the bot is told to put its hand up.
+
+One honest limit: a bot can't measure its own tiredness. Treat the rule as a reminder, not a
+gauge, and keep watching for the signs yourself.
+
+No Projects in your tool? Paste the same rules at the top of every new chat. That's what the
+`00_START_HERE.txt` file in lesson 2 is for.
+
+## 19. Keep one live project page, updated as you build
+
+On that same building site there's a whiteboard, wiped and rewritten at the end of every day. You
+can walk in cold and know where the job stands.
+
+My other trick is one **live project page** that the bot updates while we build. Not at the end.
+As we go. It holds the goal, the locked decisions, the milestones and their status, what has been
+tested, the open gaps and the next step. After each milestone the rule is: update the page before
+we move on, and show me what changed.
+
+It pays off three ways:
+
+- **Less drift.** Every chat starts from the same page, not from its memory of a long conversation.
+- **Easier handoff.** The handoff prompt gets short: "Read the project page and continue from the
+  next step."
+- **The documentation writes itself.** When the build ends, the page is already the record of what
+  was built, what was decided and why.
+
+Open the page and read the change yourself. "I've updated the page" is a claim, not proof.
+
+This is the progress file and the locked-decisions file from lesson 2, kept as one living page. If
+your tool has no pages, those files do the same job.
+
 ## My copy-paste prompt kit
 
 These are the kinds of short prompts I actually relied on. Change the names and paths to suit your
@@ -331,6 +381,14 @@ own setup.
 > completed stages, tests and evidence, unresolved gaps, next stage and the exact restart
 > prompt. Do not restart discovery in the new session.
 
+**Project instructions for a multi-session build**
+
+> Before anything else, read the project page and tell me the current stage and the next step.
+> Do not redesign locked decisions. If a request conflicts with one, stop and ask me.
+> After each milestone, update the project page (done, tested, not yet verified, next) and
+> show me what changed. If a milestone or this chat has gone on too long and you may be
+> losing earlier details, say so, then write a status and the exact prompt to start a fresh chat.
+
 ## How this maps to the main method
 
 The habits are the same. Only the hands change.
@@ -339,7 +397,8 @@ The habits are the same. Only the hands change.
 - The stage plan is the programme, and one approved change is a Package.
 - Screenshots, exact errors, source citations and retrieval scorecards are Checks.
 - A fresh review chat is the challenger.
-- The versioned `.zip` and the Handoff file are state.
+- The versioned `.zip`, the Handoff file and the live project page are state.
+- The Project instructions are the standing rules, the job a `CLAUDE.md` file does for an agent.
 - Human approval and revision checks control writes.
 
 If you later get agent tools, the method carries over, **with faster hands and no less

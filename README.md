@@ -25,7 +25,8 @@ agents to do the typing while a person keeps the long view.
 
 Only have a chatbot at work, with no agent tools? Read `CHATBOTS.md`. It's the same habits done by
 hand, plus the tricks that work within a chatbot's limits: an AI Brain instead of one giant prompt,
-spotting the Dumb zone, and a Handoff before every fresh chat.
+spotting the Dumb zone, a Handoff before every fresh chat, and a Project with a live page for
+builds that run over several sessions.
 
 ## Give it to your AI
 

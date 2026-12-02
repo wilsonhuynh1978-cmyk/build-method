@@ -90,7 +90,7 @@ function check(input) {
       if (!defModel) {
         const label = type ? 'agent type "' + type + '"' : 'the default agent type';
         notes.push('This Agent call sets no model and ' + label + ' names none, so it runs on the chat\'s model.'
-          + ' Set model, or use sonnet-builder, opus-planner or opus-reviewer (see the kit README, Limits and safety).');
+          + ' Set model, or use sonnet-builder, opus-planner or opus-reviewer (/build skill, stage table).');
       }
     }
   }

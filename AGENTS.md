@@ -238,9 +238,11 @@ level. If one is missing, add it before you hand it over.
 
 ### B4. Give the user the prompt kit
 
-Print the six prompts from the "My copy-paste prompt kit" section of `CHATBOTS.md` (Start a build,
+Print the seven prompts from the "My copy-paste prompt kit" section of `CHATBOTS.md` (Start a build,
 Work step by step, Fix a failure, Challenge a conclusion, Test a knowledge brain, Handoff to the next
-session) exactly as written there. Tell the user which one to use when.
+session, Project instructions for a multi-session build) exactly as written there. Tell the user
+which one to use when. The last one goes in the Project instructions if their chatbot has Projects,
+or at the top of each new chat if it doesn't.
 
 ### B5. Explain how to use it, in four lines
 
