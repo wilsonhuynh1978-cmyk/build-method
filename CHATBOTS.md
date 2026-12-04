@@ -5,9 +5,9 @@ if all you have is ChatGPT, Copilot or something like them. If you are an AI ass
 (Path B) tells you how to turn this page into a starter package and a prompt kit for your user.
 
 The rest of this kit assumes you have Claude Code: an agent that can read your files, run code and
-check its own work. At work, I started with a company-approved ChatGPT and no coding agent. Later I
-added M365 Copilot, controlled file handoffs and Power Automate. Everything below is what I learned
-while building working tools that way. It's for analysts and business people, not engineers.
+check its own work. I started with a plain chatbot and no coding agent. Later I added file
+handoffs and a simple automation tool. Everything below is what I learned while building working
+tools that way. It's for analysts and business people, not engineers.
 
 The main trick: I used the chatbot as my **copilot, architect, coder, critic and teacher**, and I
 kept control of the decisions, files and tests myself. **Delegate thinking, not understanding.**
@@ -98,8 +98,8 @@ access to "look it up on your internal sites". It can't, and it may make somethi
 
 Here's the problem. A chatbot is good at thinking about a spreadsheet and bad at being trusted to
 edit it. So my action tracker needed a durable register for tasks, notes, progress and goals, and
-I split the jobs. Excel was the system of record. M365 Copilot worked with authorised material.
-Power Automate applied controlled edits. A free-form chat was never allowed to silently rewrite the
+I split the jobs. Excel was the system of record. The chatbot worked only with the material I
+gave it. Power Automate applied controlled edits. A free-form chat was never allowed to silently rewrite the
 workbook.
 
 Think of a bank teller. You fill in a slip and a human signs it. Only then does the teller post it
